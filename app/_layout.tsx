@@ -18,17 +18,21 @@ export default function RootLayout() {
     let timeout: NodeJS.Timeout;
 
     try {
-      const unsubscribe = onAuthStateChanged(auth, (authUser) => {
-        if (isMounted) {
-          setUser(authUser);
-          setLoading(false);
-        }
-      }, (error) => {
-        if (isMounted) {
-          setError(error.message);
-          setLoading(false);
-        }
-      });
+      const unsubscribe = onAuthStateChanged(
+        auth,
+        (authUser) => {
+          if (isMounted) {
+            setUser(authUser);
+            setLoading(false);
+          }
+        },
+        (error) => {
+          if (isMounted) {
+            setError(error.message);
+            setLoading(false);
+          }
+        },
+      );
 
       // Set a timeout in case auth never responds
       timeout = setTimeout(() => {
@@ -49,7 +53,7 @@ export default function RootLayout() {
         setLoading(false);
       }
     }
-  }, [loading]);
+  }, []);
 
   if (loading) {
     return (
